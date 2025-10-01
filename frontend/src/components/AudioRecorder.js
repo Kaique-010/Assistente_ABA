@@ -22,16 +22,16 @@ export default class AudioRecorder {
       const recordingOptions = {
         android: {
           extension: '.wav',
-          outputFormat: Audio.RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_DEFAULT,
-          audioEncoder: Audio.RECORDING_OPTION_ANDROID_AUDIO_ENCODER_DEFAULT,
+          outputFormat: Audio.AndroidOutputFormat.DEFAULT,
+          audioEncoder: Audio.AndroidAudioEncoder.DEFAULT,
           sampleRate: 16000,
           numberOfChannels: 1,
           bitRate: 128000,
         },
         ios: {
           extension: '.wav',
-          outputFormat: Audio.RECORDING_OPTION_IOS_OUTPUT_FORMAT_LINEARPCM,
-          audioQuality: Audio.RECORDING_OPTION_IOS_AUDIO_QUALITY_HIGH,
+          outputFormat: Audio.IOSOutputFormat.LINEARPCM,
+          audioQuality: Audio.IOSAudioQuality.MAX,
           sampleRate: 16000,
           numberOfChannels: 1,
           bitRate: 128000,
@@ -40,7 +40,7 @@ export default class AudioRecorder {
           linearPCMIsFloat: false,
         },
         web: {
-          mimeType: 'audio/wav',
+          mimeType: 'audio/webm;codecs=opus',
           bitsPerSecond: 128000,
         },
       };
@@ -126,16 +126,36 @@ export default class AudioRecorder {
 
   async getAudioData(uri) {
     try {
-      const info = await FileSystem.getInfoAsync(uri);
-      if (info.exists) {
-        const audioData = await FileSystem.readAsStringAsync(uri, {
-          encoding: FileSystem.EncodingType.Base64,
+      // Para web, usar fetch para obter os dados do blob
+      if (typeof window !== 'undefined') {
+        const response = await fetch(uri);
+        const blob = await response.blob();
+        
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const base64 = reader.result.split(',')[1]; // Remove o prefixo data:audio/...;base64,
+            resolve({
+              uri: uri,
+              base64: base64,
+              timestamp: Date.now(),
+            });
+          };
+          reader.readAsDataURL(blob);
         });
-        return {
-          uri: uri,
-          base64: audioData,
-          timestamp: Date.now(),
-        };
+      } else {
+        // Para mobile, usar FileSystem
+        const info = await FileSystem.getInfoAsync(uri);
+        if (info.exists) {
+          const audioData = await FileSystem.readAsStringAsync(uri, {
+            encoding: FileSystem.EncodingType.Base64,
+          });
+          return {
+            uri: uri,
+            base64: audioData,
+            timestamp: Date.now(),
+          };
+        }
       }
     } catch (error) {
       console.error('Erro ao ler dados de áudio:', error);

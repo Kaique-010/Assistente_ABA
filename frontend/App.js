@@ -1,8 +1,8 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Provider as PaperProvider } from 'react-native-paper';
-import { StatusBar } from 'expo-status-bar';
-import AudioRecorderScreen from './src/screens/AudioRecorderScreen';
+import React from 'react'
+import { StyleSheet, View } from 'react-native'
+import { Provider as PaperProvider } from 'react-native-paper'
+import { StatusBar } from 'expo-status-bar'
+import AudioRecorderScreen from './src/screens/AudioRecorderScreen'
 
 export default function App() {
   return (
@@ -12,12 +12,12 @@ export default function App() {
         <AudioRecorderScreen />
       </View>
     </PaperProvider>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#214345',
   },
-});
+})

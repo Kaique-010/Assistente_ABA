@@ -23,7 +23,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'corsheaders',  # Adicionado para CORS
+    'corsheaders',
     'rest_framework',
     'channels',
     'websockets',
@@ -109,6 +109,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:19006",  # Expo dev server
     "http://localhost:8081",   # React Native Metro
     "http://127.0.0.1:8081",   # React Native Metro
+    "http://localhost:8082",   # Expo Metro (porta alternativa)
+    "http://127.0.0.1:8082",   # Expo Metro (porta alternativa)
 ]
 
 # Configurações adicionais de CORS para desenvolvimento

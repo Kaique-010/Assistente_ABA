@@ -16,6 +16,7 @@ class AudioStreamTool(BaseTool):
     name: str = "Audio Stream"
     description: str = "Recebe áudio em tempo real, transcreve via Whisper e envia para o grafo."
     graph_callback: Optional[Any] = None
+    openai_client: Optional[Any] = None
 
     def __init__(self, graph_callback=None):
         super().__init__()
@@ -28,12 +29,20 @@ class AudioStreamTool(BaseTool):
         return "AudioStreamTool executado"
         
     async def stream_server(self, host='0.0.0.0', port=8765):
-        async with websockets.serve(self.handler, host, port):
-            print(f"Server rodando em ws://{host}:{port}")
-            print("Whisper configurado para transcrição de áudio")
-            await asyncio.Future()  # sempre rodando
+        print(f"=== INICIANDO SERVIDOR WEBSOCKET ===")
+        print(f"Host: {host}, Port: {port}")
+        
+        try:
+            async with websockets.serve(self.handler, host, port):
+                print(f"✅ Server rodando em ws://{host}:{port}")
+                print("✅ Whisper configurado para transcrição de áudio")
+                print("🎤 Aguardando conexões...")
+                await asyncio.Future()  # sempre rodando
+        except Exception as e:
+            print(f"❌ Erro ao iniciar servidor WebSocket: {e}")
+            raise
     
-    async def handler(self, websocket, path):
+    async def handler(self, websocket):
         print("Nova conexão WebSocket estabelecida")
         async for message in websocket:
             try:

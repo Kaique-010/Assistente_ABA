@@ -1,35 +1,42 @@
-import React from 'react';
-import { View, StyleSheet, ScrollView } from 'react-native';
-import { 
-  Card, 
-  Title, 
-  Paragraph, 
-  Chip, 
+import React from 'react'
+import { View, StyleSheet, ScrollView } from 'react-native'
+import {
+  Card,
+  Title,
+  Paragraph,
+  Chip,
   Divider,
   Text,
-  Surface
-} from 'react-native-paper';
+  Surface,
+} from 'react-native-paper'
 
 export default function TranscriptView({ transcript, insights, isRecording }) {
   const renderInsight = (insight, index) => {
     const getInsightColor = (type) => {
       switch (type) {
-        case 'comportamento': return '#4CAF50';
-        case 'emocao': return '#FF9800';
-        case 'contexto': return '#2196F3';
-        case 'acao': return '#9C27B0';
-        default: return '#757575';
+        case 'comportamento':
+          return '#4CAF50'
+        case 'emocao':
+          return '#FF9800'
+        case 'contexto':
+          return '#2196F3'
+        case 'acao':
+          return '#9C27B0'
+        default:
+          return '#757575'
       }
-    };
+    }
 
     return (
       <Surface key={index} style={styles.insightCard}>
         <View style={styles.insightHeader}>
-          <Chip 
-            mode="outlined" 
+          <Chip
+            mode="outlined"
             textStyle={{ color: getInsightColor(insight.type) }}
-            style={[styles.insightChip, { borderColor: getInsightColor(insight.type) }]}
-          >
+            style={[
+              styles.insightChip,
+              { borderColor: getInsightColor(insight.type) },
+            ]}>
             {insight.type?.toUpperCase() || 'ANÁLISE'}
           </Chip>
           <Text style={styles.insightTime}>
@@ -45,8 +52,8 @@ export default function TranscriptView({ transcript, insights, isRecording }) {
           </Text>
         )}
       </Surface>
-    );
-  };
+    )
+  }
 
   return (
     <View style={styles.container}>
@@ -62,21 +69,17 @@ export default function TranscriptView({ transcript, insights, isRecording }) {
               </View>
             )}
           </View>
-          
-          <ScrollView 
+
+          <ScrollView
             style={styles.transcriptScroll}
-            showsVerticalScrollIndicator={false}
-          >
+            showsVerticalScrollIndicator={false}>
             {transcript ? (
-              <Paragraph style={styles.transcriptText}>
-                {transcript}
-              </Paragraph>
+              <Paragraph style={styles.transcriptText}>{transcript}</Paragraph>
             ) : (
               <Text style={styles.placeholderText}>
-                {isRecording 
-                  ? 'Aguardando transcrição...' 
-                  : 'Pressione "Gravar" para iniciar'
-                }
+                {isRecording
+                  ? 'Aguardando transcrição...'
+                  : 'Pressione "Gravar" para iniciar'}
               </Text>
             )}
           </ScrollView>
@@ -87,26 +90,24 @@ export default function TranscriptView({ transcript, insights, isRecording }) {
       <Card style={styles.insightsCard}>
         <Card.Content>
           <Title style={styles.sectionTitle}>Análise ABA</Title>
-          
-          <ScrollView 
+
+          <ScrollView
             style={styles.insightsScroll}
-            showsVerticalScrollIndicator={false}
-          >
+            showsVerticalScrollIndicator={false}>
             {insights && insights.length > 0 ? (
               insights.map((insight, index) => renderInsight(insight, index))
             ) : (
               <Text style={styles.placeholderText}>
-                {isRecording 
-                  ? 'Processando análise...' 
-                  : 'Insights aparecerão aqui durante a gravação'
-                }
+                {isRecording
+                  ? 'Processando análise...'
+                  : 'Insights aparecerão aqui durante a gravação'}
               </Text>
             )}
           </ScrollView>
         </Card.Content>
       </Card>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#2196F3',
+    color: '#a0e3e7',
   },
   recordingIndicator: {
     flexDirection: 'row',
@@ -197,4 +198,4 @@ const styles = StyleSheet.create({
     color: '#666',
     textAlign: 'right',
   },
-});
+})

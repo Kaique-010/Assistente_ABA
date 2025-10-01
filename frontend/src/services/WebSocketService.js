@@ -13,7 +13,7 @@ export default class WebSocketService {
     this.onError = null;
   }
 
-  async connect(url = 'ws://localhost:8765') {
+  async connect(url = 'ws://192.168.0.130:8765') {
     try {
       if (this.ws && this.ws.readyState === WebSocket.OPEN) {
         return; // Já conectado
